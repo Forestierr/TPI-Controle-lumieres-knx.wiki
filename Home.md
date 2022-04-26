@@ -1,3 +1,8 @@
+
+> Ce projet a été réalisé aux terme de mon apprentissage d'électronicien CFC aux sein de la base Aérienne de Payerne.  
+> Ce projet et la continuité du projet [Controle lumieres knx](https://github.com/Forestierr/Controle-lumieres-knx).  
+> [Site Zappvion](http://www.zappvion.ch) / [Youtube Zappvion](https://www.youtube.com/channel/UC0hVF6m1WlG9nCOo1_hOlJg)  
+
 # 1.0 - Description
 
 L'objectif du projet est de réaliser un système autonome de contrôle des lumières de notre atelier.
