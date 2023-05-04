@@ -143,25 +143,26 @@ Dans le cas où le nouveau mot de passe pour l'utilisateur local contiendrait de
 
 ## 3.1 - Raspberry Pi caméra
 
-Nom	Nombre	Lien	Prix unité	Prix total
-Raspberry Pi 3B+ 	 2 	 https://www.pi-shop.ch/raspberry-pi-3-model-b 	 40 	 80
-Camera night vision PIS-1138 	 2 	 https://www.distrelec.ch/fr/module-de-camera-de-vision-nocturne-pour-raspberry-pi-160-pi-supply-pis-1138/p/30163387	23.40 	 46.80
-Alimentation 5V	 2 	 https://www.pi-shop.ch/steckernetzteil-microusb-5v-25a 	12.90 	 25.80
-Boîtier imprimé en 3D 	 2 	
- 	40 	 90
-Total 				 242.60
+| **Nom** | **Nombre** | **Lien**  | **Prix unité** | **Prix total** |
+|---------|------------|-----------|----------------|----------------|
+| Raspberry Pi 3B+ | 2 |  https://www.pi-shop.ch/raspberry-pi-3-model-b | 40 | 80 |
+| Camera night vision PIS-1138  | 2 |  https://www.distrelec.ch/fr/module-de-camera-de-vision-nocturne-pour-raspberry-pi-160-pi-supply-pis-1138/p/30163387 | 23.40 |  46.80 |
+| Alimentation 5V | 2 | https://www.pi-shop.ch/steckernetzteil-microusb-5v-25a | 12.90 | 25.80 |
+| Boîtier imprimé en 3D | 2 | | 40 | 90 |
+| Total | | | |  242.60 |
 
 ## 3.2 - Serveur
 
-Nom	Nombre	Lien	Prix unité	Prix tolal
-Raspberry Pi 3B+	1	https://www.pi-shop.ch/raspberry-pi-3-model-b 	40	40
-Raspberry Pi 7" Touchscreen	1	https://www.pi-shop.ch/raspberry-pi-7-touch-screen-display-mit-10-finger-capacitive-touch 	74.90	74.90
-US/U 4.2	3	https://www.conrad.ch/fr/p/abb-knx-ghq6310070r0111-interface-us-u4-2-2326288.html 	83.80	251.40
-SA/S 4.16.2.2	2	https://www.eibmarkt.com/ch/products/ABB-Schaltaktor-4fach-16A-REG-SA-S4-16-2-2.html 	169.60	339.20
-TBLC 25-105	1	https://ch.farnell.com/tracopower/tblc-25-105/netzteil-ac-dc-5v-4a/dp/2812892?ost=TBLC+25-105 	52.00	52.00
-Fibox ARCA 403015	1	https://www.conrad.ch/fr/p/armoire-de-commande-fibox-arca-403015-8120006-gris-400-x-300-x-150-polycarbonate-1-pc-s-1205423 	96.90	96.90
-Carte Opto	 1 	 	 32.20	32.20
-Total				 888.60
+| **Nom** | **Nombre** | **Lien** | **Prix unité** | **Prix tolal** |
+|---------|------------|----------|----------------|----------------|
+| Raspberry Pi 3B+ | 1 | https://www.pi-shop.ch/raspberry-pi-3-model-b | 40 | 40 |
+| Raspberry Pi 7" Touchscreen | 1 | https://www.pi-shop.ch/raspberry-pi-7-touch-screen-display-mit-10-finger-capacitive-touch | 74.90 | 74.90 |
+| US/U 4.2 | 3 | https://www.conrad.ch/fr/p/abb-knx-ghq6310070r0111-interface-us-u4-2-2326288.html | 83.80 | 251.40 |
+| SA/S 4.16.2.2 | 2 | https://www.eibmarkt.com/ch/products/ABB-Schaltaktor-4fach-16A-REG-SA-S4-16-2-2.html | 169.60 | 339.20 |
+| TBLC 25-105 | 1 | https://ch.farnell.com/tracopower/tblc-25-105/netzteil-ac-dc-5v-4a/dp/2812892?ost=TBLC+25-105 | 52.00 | 52.00 |
+| Fibox ARCA 403015 | 1 | https://www.conrad.ch/fr/p/armoire-de-commande-fibox-arca-403015-8120006-gris-400-x-300-x-150-polycarbonate-1-pc-s-1205423  | 96.90 | 96.90 |
+| Carte Opto | 1 |   |  32.20 | 32.20 |
+| Total | | | | 888.60 |
 
 On se retrouve donc avec un coût total de : 1131.20 CHF.
 Un tel prix se justifie, car tout le matériel électrique doit être conforme aux normes suisses (module ABB et Boîtier). Le reste du matériel pour mon projet est basé sur les appareils que l'on utilise pour la formation, comme par exemple les Raspberry Pi 3B+.
@@ -172,7 +173,7 @@ Il faut aussi noter que la plupart des composants m'ont été donnés par mon fo
 Pour faciliter l'installation, j'ai créé à la fin de mon TPI une image pour chacun de mes Raspberry Pi. Il vous suffira simplement de les installer sur une carte SD avec RPi imager et l'installation sera terminée.
 
 Liens:
-OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX, RPi_camera.img, RPi_server.img.
+~~OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX, RPi_camera.img, RPi_server.img.~~
 
 ## 4.1 - Raspberry Pi caméra
 
@@ -210,7 +211,7 @@ Et finir par DateTime
 
 On va ensuite cloner le GitLab pour récupérer tous les fichiers du projet:
 
- `git clone http://172.16.32.230/Forestier/tpi_forestier_gestion_lumiere_knx.git`
+ `git clone https://github.com/Forestierr/TPI-Controle-lumieres-knx.git`
 
 Pour tester l'installation, vous pouvez exécuter le script python main.py dans le dossier /5_Programmation/camera/test/.
 
@@ -311,7 +312,7 @@ Après avoir lancé ce code, vous verrez votre image apparaître. Il faudra, à 
 
 Si vous avez réalisé cela, vous devriez obtenir quelque chose de similaire.
 
-exemple_1.PNG
+![exemple_1.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_1.PNG)
 
 Si vous avez plusieurs portes, répétez l'opération de sélection.
 Une fois terminé, pressez la barre espace de votre clavier. Le système devrait vous retourner:
@@ -330,11 +331,11 @@ Après avoir selectionné la porte, le système sauvegarde les informations avec
 
 Dans la class DoorSelect, on retrouve 6 méthodes:
 
-run
-sort_points
-draw_door
-delete_door
-mouse_event
+* run
+* sort_points
+* draw_door
+* delete_door
+* mouse_event
 
 Quand on crée un objet DoorSelect et qu'on lui passe une image en argument, le programme va commencer par créer un "event handler" pour notre image, avec cela, notre fonction mouse_event sera appelée à chaque fois qu'une action sera réalisée sur notre image avec la souris. Ensuite, on appele la méthode run qui va agir comme un "main".
 Quand l'utilisateur presse la barre espace, le programme vérifie le nombre de points qui ont été sélectionnés. Si le nombre est un multiple de 4 et que le nombre de flèches correspond, alors on va sauvegarder toutes ces informations.
@@ -362,7 +363,7 @@ Avec tout cela la sélection des portes est terminée.
 Maintenant que nous savons où se trouvent la ou les portes, il faudra détecter les personnes en mouvement dans l'atelier.
 Pour détecter un objet qui bouge dans une image, la technique la plus simple est de soustraire deux images, par ce fait seules les différences apparaîtront dans le résultat.
 
-exemple_2.PNG
+![exemple_2.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_2.PNG)
 
 Pour le faire, il existe plusieurs méthodes, par exemple : image1 - image2 ou cv2.subtract(image1, image2). Avec ces deux premières méthodes, quand une personne se déplace, on voit apparaître sur l'image de résultat le tour de la personne et beaucoup de bruit dû à l'éclairage néon.
 Pour pallier à ce problème, OpenCV ont développé des systèmes de soustraction d'arrière-plan comme: BackgroudSubtractorKNN et BackgroudSubtractorMOG2.
@@ -377,26 +378,26 @@ Maintenant qu'il ne nous reste que les objets en mouvement, il va falloir nettoy
 Il ne reste plus qu'à détecter les formes dans notre image avec la méthode contour_detect. Dans cette méthode on va utiliser cv2.findContours pour détecter les contours dans l'image. Pour chacun de ces contours, on regarde si son périmètre n'est ni trop petit ni trop grand. Cette étape permet facilement d'enlever les fausses détections.
 On finit par dessiner le tour de notre détection avec un rectangle pour vérifier si la détection est correcte.
 
-exemple_3.PNG
+![exemple_3.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_3.PNG)
 
 ### 5.1.3 - Tracking des personnes
 
 Maintenant que nous savons où se trouvent les personnes dans l'image, il faut réussir à connaître leur sens de déplacement.
 Pour cela, on va tout d'abord calculer le centre de gravité de la personne détectée. Ce point servira de représentation de la personne pour nous simplifier la vie. J'enregistre les derniers points pour pouvoir les comparer avec les derniers obtenus. Pour calculer le sens de déplacement des personnes, je cherche à trouver le point le plus rapproché.
 
-exemple_4.PNG
+![exemple_4.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_4.PNG)
 
 Mais dans notre atelier, il n'y a pas qu'une personne. On peut donc avoir par moment plusieurs personnes en mouvement. Dans le cas où le nombre de nouveaux points est le même que le nombre d'anciens points, cette méthode fonctionne bien.
 
-exemple_5.PNG
+![exemple_5.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_5.PNG)
 
 On voit les points bleus (les anciens points) et les rouges (les nouveaux). Si l'on cherche pour chaque point bleu, le point rouge le plus proche, on obtient donc cela:
 
-exemple_6.PNG
+![exemple_6.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_6.PNG)
 
 Tout fonctionne bien, rajoutons donc un nouveau point bleu.
 
-exemple_7.PNG
+![exemple_7.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_7.PNG)
 
 On voit donc ici que cette méthode a quelques problèmes quand une nouvelle personne est détectée ou qu'une personne n'est plus détectée.
 Pour pallier à ce problème, il faudra réaliser un tri software des informations avant de valider une entrée ou une sortie.
@@ -408,7 +409,7 @@ Pour pallier à ce problème, il faudra réaliser un tri software des informatio
 
 Grâce à cette flèche, on peut calculer l'angle de déplacement de la personne détectée.
 
-exemple_8.PNG
+![exemple_8.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_8.PNG)
 
 Pour calculer α (angle trigonométrique de la flèche), on commence par soustraire x0 par x1 et y0 par y1, puis on utilise arctan * 180 / pi.
 
@@ -427,7 +428,7 @@ Le calcul de l'angle de déplacement marche bien si la caméra et en plongée, c
 Nous avons la position des portes et le déplacement des personnes, il faut maintenant mettre ces informations en corrélation pour détecter si une personne entre ou sort.
 Premièrement, nous connaissons l'angle de déplacement de la personne mais pas les angles de la porte. Pour les calculer, on utilisera la sélection réalisée tout au début en lisant le fichier pickle. Les deux angles importants sont celui du bas de la porte et de la flèche indiquant dans quel sens on entre dans la pièce.
 
-exemple_9.PNG
+![exemple_9.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_9.PNG)
 
 On voit sur l'image ci-dessus, le porte en bleu, le milieu du bas de la porte en rouge et la flèche en noir.
 Pour calculer l'angle du bas de la porte, on utilise la même formule qu'au point 5.1.3 mais nos deux points utilisés pour les calculs sont le coin en bas de la porte et le point rouge.
@@ -435,7 +436,7 @@ Pour calculer l'angle du bas de la porte, on utilise la même formule qu'au poin
 Passons maintenant à la partie plus complexe du problème. Il faut maintenant grâce à ces trois angles savoir si la personne entre ou sort.
 Mais aussi, ajouter des angles morts pour éviter que la caméra ne détecte une personne marchant parallèlement au bas de la porte.
 
-exemple_10.PNG
+![exemple_10.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_10.PNG)
 
 Quand le centre de gravité de la personne se trouvera dans la porte, on obtient une situation comme dans l'image ci-dessus.
 Flèche verte : déplacement de la personne.
@@ -477,11 +478,12 @@ On pourra donc l'envoyer au système pour modifier les lumières.
 
 ### 5.1.5 - Mesures
 
-Nom	Valeurs & Utilisation
-CPU	 41 %
-RAM	 120 mb => 15 %
-Temperature	 80 °C
-FPS	 3.2
+| **Nom**     | **Valeurs & Utilisation** |
+|-------------|---------------------------|
+| CPU         |  41 %                     |
+| RAM         |  120 mb => 15 %           |
+| Temperature |  80 °C                    |
+| FPS         |  3.2                      |
 
 Mise à part la température du Raspberry Pi toutes ces mesures me paraissent viables.
 La température est critique pour le Raspberry Pi, on atteint très rapidement ses limites. Je pense qu'un ventilateur devra être rajouté pour éviter tous problèmes.
@@ -518,7 +520,7 @@ Deuxièmement, dans personne_detect, j'ai ajouté une quatrième transformation 
 Pour le tracking des personnes, j'ai complètement supprimé le calcul des angles et je l'ai remplacé par une simple comparaison.
 Cette comparaison vérifie si une personne a franchi le milieu de l'image, si c'est le cas, alors on peut savoir si elle entre ou sort.
 
-exemple_11.PNG
+![exemple_11.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/exemple_11.PNG)
 
 Sur l'image ci-dessus on voit en rouge l'ancien point et en bleu le nouveau point. On va simplement comparer leur coordonnée en X.
 
@@ -532,10 +534,11 @@ Après plusieurs tests, j'ai conclu que cette amélioration était utile au syst
 
 Pour voir un exemple vidéo:
 
-OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX\Exemple\exemple_1.mp4
+~~OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX\Exemple\exemple_1.mp4~~
+
 Et un exemple de nuit:
 
-OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX\Exemple\exemple_2.mp4
+~~OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX\Exemple\exemple_2.mp4~~
 
 ## 5.2.5 - Bugs
 
@@ -554,7 +557,6 @@ Après avoir ajouté des dissipateurs thermiques à l'arrière de la caméra, un
 ## 5.3 - Serveur
 
 Pour la base du serveur, j'ai utilisé la version 1.2 de mon projet Controle des lumières KNX.
-GitLab V1.2
 Cette version est une version stable et testée.
 
 Toute mon interface est basée sur un serveur web. Grâce à ce serveur, les utilisateurs peuvent s'y connecter facilement via un navigateur s'ils sont connectés au Wi-Fi.
@@ -564,7 +566,7 @@ Le serveur est développé en Python avec le module Flask (https://flask.pallets
 J'ai aussi paramétré le proxy NGNIX (https://www.nginx.com), pour pouvoir sécuriser mon site en le passant en HTTPS.
 
 Tout cela est expliqué dans ma documentation :
-(https://xwiki.serverelo.org/xwiki/bin/view/Centre%20de%20Formation%20ELO/Projets/Controle%20des%20lumières%20KNX/)
+(https://github.com/Forestierr/Controle-lumieres-knx/wiki)
 
 ### 5.3.1 - Fonctions déja implémentées (V 1.2)
 
@@ -596,7 +598,7 @@ Par contre, si vous souhaitez y accéder via l'écran tactile, une page (login2)
 Cette page est uniquement accessible si un utilisateur souhaite accéder au setting via l'écran tactile.
 Pour qu'un utilisateur puisse rentrer un mot de passe sans avoir de clavier, j'ai dû créer un clavier en HTML et CSS. J'ai donc choisi que le mot de passe serait uniquement composé de chiffres par manque de place sur l'écran tactile.
 
-login_2.png
+![login_2.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/login_2.png)
 
 La page est donc constituée d'un en-tête avec le titre, des alertes (s'il y en a), de l'heure et d'un bouton retour qui nous ramène à la page 1.
 Au centre, sur le clavier pour entrer le mot de passe, on y retrouve les 10 chiffres (0 à 9), un bouton Effacer et un Submit.
