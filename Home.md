@@ -9,10 +9,8 @@ L'objectif du projet est de réaliser un système autonome de contrôle des lumi
 Une interface graphique a été dévelopée en amont de ce TPI. Elle sera utilisée comme base.
 Pour automatiser l'enclenchement et l'extinction des lumières, des caméras doivent être utilisées.
 
-Énoncé du TPI: Enoncé du travail d'examen
-serveur: OMVSERVER\formation\TPI\TPI_Forestier_Gestion_Lumiere_KNX
-projet sur gitlab: TPI Forestier Gestion Lumière KNX
-Planning: Planning
+Énoncé du TPI: [Énoncé du travail](https://github.com/Forestierr/TPI-Controle-lumieres-knx/blob/main/1_Documentation/Enoncé%20du%20travail%20d'examen.pdf)
+Planning: [planning](https://github.com/Forestierr/TPI-Controle-lumieres-knx/blob/main/1_Documentation/Planning_TPI_FOR_v2.pdf)
 
 ## 1.1 - Objectifs
 
@@ -27,13 +25,14 @@ Création de la page settings.
 
 Utilisation d'un Raspberry Pi et d'une Raspberry Pi camera.
 Gestion des plages horraires sous forme graphique.
-intitulé du travail.jpg
+
+![intitulé de travail](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/intitulé%20du%20travail.jpg)
 
 # 2.0 - Fonctionnement
 
 Pour réaliser mon projet, je vais tout au long de celui-ci le séparer en deux parties distinctes. Une partie caméra, servant uniquement à la détection des personnes et une deuxième partie serveur, qui elle, comporte uniquement le serveur Web et l'écran tactile pour le contrôle manuel et l'accès aux réglages.
 
-shema_global.PNG
+![Shéma global](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/shema_global.PNG)
 
 Chacune des parties dispose de son propre Raspberry Pi 3B+. Pour la partie caméra, chaque Raspberry Pi à sa propre caméra.
 Pendant le développement de mon projet, je vais porter une attention particulière à ce que le nombre de Raspberry Pi caméra puisse changer sans poser de problèmes au bon fonctionnement du système. Le système doit aussi fonctionner si la communication échoue.
@@ -50,7 +49,7 @@ Deuxièmement, au vu de la topologie de notre atelier, l'utilisation de capteurs
 
 C'est donc pour cela que la détection des personnes se fera à l'aide de Rasperry Pi 3 avec chacun une Raspberry Pi caméra NoIR avec led infrarouge intégrée de chez PiSupply. Cette caméra se branche directement sur le port CSI-2 Caméra du Raspberry Pi et elle apporte aussi une vision nocturne car le capteur NoIR ne filtre pas les rayonnements infrarouges. Grâce aux deux LDR et aux deux LED infrarouges, la caméra gère automatiquement la luminosité des led pour assurer un bon éclairage. La vision nocturne est fonctionnelle uniquement sur une courte distance, moins de 5 mètres environ.
 
-PiSupply-PIS-1137.jpg
+![PiSupply-PIS-1137.jpg](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/PiSupply-PIS-1137.jpg)
 
 Pour contrôler l'éclairage automatiquement et enclencher les lumières à l'arrivée d'une personne au sein de l'atelier, je dois pouvoir détecter cette personne puis communiquer au serveur pour lui demander d'allumer les lumières. Cette détection devrait, dans le meilleur des cas, fonctionner à toutes heures du jour et de la nuit. Pour cela, j'ai choisi de commander et de tester des caméras comportant des led infrarouges. J'ai pu remarquer que ces led étaient insuffisantes pour observer le moindre mouvement à plus de 5 mètres. Pour la première partie du projet, j'ai conclu avec Monsieur Dupertuis qu'il n'était pas important que la détection soit fonctionelle de nuit. Mais je garde cette idée comme amélioration possible de mon système.
 
@@ -61,10 +60,10 @@ Pour faciliter l'utilisation du système, les programmes seront identiques sur t
 
 J'ai réalisé avant le TPI un boitier en 3D pour le Raspberry Pi et pour la caméra. Ce boitier peut s'empiler si l'on souhaite placer les caméras au même endroit. Ce boitier est bien, facile à monté et à imprimer en 3D, mais la circulation d'air est très restreinte ce qui fait rapidement augmenter la température du Raspberry Pi. Une deuxième version incorporant un ventilateur serait une bonne idée.
 
+![assemblage_cam.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/assemblage_cam.PNG)
+![assemblage_cam_explose.PNG](https://github.com/Forestierr/TPI-Controle-lumieres-knx/blob/main/1_Documentation/1_XWiki/assemblage_cam_explose.PNG)
 
-assemblage_cam.PNG     assemblage_cam_explose.PNG
-
-Les fichiers 3D se trouvent dans le GitLab sous: /4_Fabrication/Version_01.
+Les fichiers 3D se trouvent dans le GitHub sous: [/4_Fabrication/Version_01](https://github.com/Forestierr/TPI-Controle-lumieres-knx/tree/main/4_Fabrication/Version_01).
 
 ## 2.2 - Serveur
 
@@ -77,7 +76,7 @@ J'ai choisi d'utiliser Flask (https://flask.palletsprojects.com), qui est un mic
 Mais Flask est uniquement un serveur de développement. Il me fallait un serveur WSGI (Web Server Gateway Interface), j'ai choisi d'utiliser Gunicorn (https://gunicorn.org) car il est facile à installer, très léger pour le système et rapide.
 Avec cela, j'ai aussi souhaité implémenter un proxy pour permettre une connexion sécurisée en HTTPS. J'ai choisi NGINX (https://www.nginx.com), open source, facile à installer et très performant.
 
-Toute l'installation est détaillée dans le XWiki : https://xwiki.serverelo.org/xwiki/bin/view/Centre%20de%20Formation%20ELO/Projets/Controle%20des%20lumières%20KNX/
+Toute l'installation est détaillée dans le Wiki : [WIKI - instalation du Raspberry Pi](https://github.com/Forestierr/Controle-lumieres-knx/wiki#80---instalation-du-raspberry)
 
 ### 2.2.2 - Interface utilisateurs
 
@@ -85,7 +84,7 @@ Pour se rendre sur le site, il faut s'y connecter via un navigateur internet et 
 Cette action peut uniquement être réalisée si l'on est connecté sur le Wi-Fi de l'atelier ELO ou si on possède l'accès au VPN.
 L'utilisateur arrivera sur la page de login, il doit rentrer l'identifiant et le mot de passe.
 
-login_1.png
+![login_1.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/login_1.png)
 
 Il existe trois identifiants avec chacun un mot de passe respectif:
 elo est l'utilisateur lambda, il n'a donc pas accès aux paramètres.
@@ -94,7 +93,8 @@ local est réservé à l'écran tactile (Raspberry Pi serveur). Ce troisième ut
 
 Après s'être identifié, l'utilisateur peut modifier l'état des lumières, soit séparément sur la page 1, soit par groupes préenregistrés sur la page 2. La navigation entre les deux pages se fait via le bouton + en bas à droite.
 
-page_1.png page_2.png
+![page_1.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/page_1.png)
+![page_2.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/page_2.png)
 
 Pour accéder aux paramètres de l'application, l'utilisateur doit cliquer sur le logo ELO en haut à droite de la page.
 
@@ -103,41 +103,41 @@ En premier, on peut modifier les heures d'activation des caméras en cliquant su
 Si l'on clique une deuxième fois sur cette même case, elle deviendra bleue ce qui signifie une extinction automatique des lumières et si l'on clique une troisième fois, la case deviendra orange et bleu. À ce moment, une extinction aura lieu mais les caméras resteront activées.
 Si la case est grise, alors l'activation ou le déclenchement des lumières sont manuels.
 
-table_1.png
+![table_1.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/table_1.png)
 
 Le deuxième tableau représente les lumières qui seront activées, selon le jour, si la caméra l'ordonne.
 
-table_2.png
+![table_2.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/table_2.png)
 
 Pour plus de précision, dans la plage horaire du premier tableau, on peut ajouter des heures intermédiaires à l'aide de la case Ajouter une nouvelle heure.
 Puis la supprimer juste en dessous. Seules les heures ajoutées peuvent être enlevées.
 
-add_del_hour.png
+![add_del_hour.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/add_del_hour.png)
 
 Le mode manuel peut être activé en cliquant sur le bouton de droite. Ce mode désactive toutes les actions non humaines sur le système. Donc, les caméras et les extinctions automatiques sont désactivées. Il est automatiquement désactivé à minuit.
 
-mode_man.png
+![mode_man.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/mode_man.png)
 
 On peut aussi sélectionner l'heure et la date manuellement. Cette action est aussi réinitialisée à minuit.
 
-date_man.png
+![date_man.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/date_man.png)
 
 La section caméras montre les informations importantes à propos des caméras comme leur état de connexion, leur adresse IP et leur température si celle-ci devient critique.
 
-cam.png
+![cam.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/cam.png)
 
 La dernière section est la section de modification des mots de passe.
 Pour le modifier, il faut sélectionner dans la liste déroulante un des trois utilisateurs puis entrer son mot de passe actuel et son nouveau mot de passe. Pour l'utilisateur local, seuls des mots de passe avec des chiffres peuvent être utilisés.
 
-pass_modif.png
+![pass_modif.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/pass_modif.png)
 
 Si un mauvais mot de passe est entré, vous verrez apparaître l'erreur suivante :
 
-wrong_pass.png
+![wrong_pass.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/wrong_pass.png)
 
 Dans le cas où le nouveau mot de passe pour l'utilisateur local contiendrait des lettres, l'erreur suivante apparaîtra:
 
-pass_with_num.png
+![pass_with_num.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/pass_with_num.png)
 
 # 3.0 - Matériel
 
