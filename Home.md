@@ -657,7 +657,7 @@ Pour la création du tableau en HTML, j'utilise JINJA (https://jinja.palletsproj
 
 Pour afficher mes tableaux, je viens réaliser une boucle "for" pour chaque ligne.
 
-code_table_1.png
+![code_table_1.jpg](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/code_table_1.jpg)
 
 Ci-dessus le code permettant d'afficher le tableau numéro 1.
 Premièrement, on voit que le tout se trouve dans un form, c'est grâce à lui que l'on pourra envoyer les informations.
@@ -679,11 +679,11 @@ Voilà un exemple concret avec la première ligne du tableau.
 
 Rendu sur la page:
 
-table1_render.png
+![table1_render.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/table1_render.jpg)
 
 HTML de la page:
 
-table1_render_html.png
+![table1_render_html.png](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/table1_render_html.jpg)
 
 Pour le deuxième tableau, j'utilise exactement la même technique. En modifiant évidemment le nom de mes variables a affiché.
 
@@ -716,7 +716,7 @@ Pour l'affichage sur la page WEB, on utilise le CSS pour modifier son affichage.
  
 Si sa class est c0 alors il est désactivé si c'est c1 alors il est activé. On va aussi modifier sa valeur.
 
-btn_manuel.PNG
+![btn_manuel.PNG](https://raw.githubusercontent.com/Forestierr/TPI-Controle-lumieres-knx/main/1_Documentation/1_XWiki/btn_manuel.PNG)
 
 Éteint à gauche, allumé à droite.
 
@@ -765,9 +765,10 @@ J'utilisais time.sleep(60) pour attendre une minute entre chaque exécution de l
 
 Pendant la réinitialisation à minuit, je m'assure que trois variables soient réinitialisées:
 
-Le nombre de personnes dans l'atelier.
-Le mode manuel.
-L'heure manuelle.
+* Le nombre de personnes dans l'atelier.
+* Le mode manuel.
+* L'heure manuelle.
+
 Ensuite, pour réaliser les extinctions automatiques, le programme vérifie si le mode manuel est déclenché, puis il va en premier regarder si la case du tableau correspond à l'heure actuelle, si c'est le cas, il regarde la couleur. Si la case est bleue alors il éteint toutes les lumières de l'atelier.
 
 Pour vérifier si la caméra a demandé une extinction automatique, le programme va lire la liste cam_send_turn_off avec une boucle for. Il regarde si l'heure enregistrée dans la liste additionnée avec TURNOFFTIME (constante de temps avant d'éteindre les lumières) est égale à l'heure actuelle.
@@ -828,7 +829,7 @@ Pour tester la communication, un code test_communication.py dans /5_Programmatio
 J'ai pu remarquer un problème pendant les tests, le serveur n'était pas capable d'exécuter les commandes système.
 Pour régler ce problème, j'ai dû modifier la configuration du serveur GUNICORN, voire 8.1.4 - Configuration Gunicorn dans mon ancien projet.
 
-https://xwiki.serverelo.org/xwiki/bin/view/Centre%20de%20Formation%20ELO/Projets/Controle%20des%20lumières%20KNX/#H8.1.4-ConfigurationGunicorn
+https://github.com/Forestierr/Controle-lumieres-knx/wiki#814---configuration-gunicorn
 
 # 6.0 - Remerciements
 
